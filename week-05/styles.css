@@ -1,0 +1,8 @@
+/* The layout and controls share Week 4's stylesheet. */
+.lesson > p:not(.eyebrow) { color:var(--muted); max-width:76ch; }
+.code-example details { margin-top:8px; padding-top:6px; }
+.prediction { margin-top:12px; }
+.prediction textarea { display:block; width:100%; padding:8px 10px; border:1px solid #a4accb; border-radius:7px; font:14px/1.5 var(--mono); resize:vertical; }
+.prediction button { margin-top:8px; }
+.prediction [role=status] { margin:6px 0; color:var(--dark); }
+.trace-state pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.7 var(--mono); }

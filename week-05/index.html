@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Hafta 05 · Fonksiyonlar">Week 05 · Functions</title>
+<link rel="stylesheet" href="../week-04/styles.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a data-tr="Derse geç" class="skip" href="#main">Skip to lesson</a>
+<aside class="sidebar">
+<div class="brand"><span class="brand-mark" aria-hidden="true">a↗</span><span data-tr="ALGORİTMA VE PROGRAMLAMA 101">ALGORITHM &amp; PROGRAMMING 101</span></div>
+<p data-tr="Hafta 05 / Fonksiyonlar" class="week-tag">Week 05 / Functions</p>
+<nav class="nav" aria-label="Lesson sections" data-tr-label="Ders bölümleri">
+<a href="#overview"><span class="nav-num">00</span><span data-tr="Fonksiyonlar">Functions</span></a>
+<a href="#calls"><span class="nav-num">01</span><span data-tr="Tanımlama ve çağırma">Define and call</span></a>
+<a href="#arguments"><span class="nav-num">02</span><span data-tr="Parametreler ve argümanlar">Parameters and arguments</span></a>
+<a href="#returns"><span class="nav-num">03</span><span data-tr="return ve print">return and print</span></a>
+<a href="#scope"><span class="nav-num">04</span><span data-tr="Yerel değişkenler ve erken dönüş">Local variables and early return</span></a>
+<a href="#composition"><span class="nav-num">05</span><span data-tr="Bir fonksiyondan diğerini çağırma">Calling one function from another</span></a>
+<a href="#applications"><span class="nav-num">06</span><span data-tr="Günlük hayattan fonksiyonlar">Everyday functions</span></a>
+<a href="#practice"><span class="nav-num">07</span><span data-tr="Fonksiyon yazma ve sınama">Write and test a function</span></a>
+<a href="#recursion"><span class="nav-num">08</span><span data-tr="Özyineleme · Geri sayım sorusu">Recursion · Countdown challenge</span></a>
+</nav>
+<a data-tr="← Hafta 4 notları" class="week-link" href="../week-04/index.html">← Week 4 notes</a>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div class="breadcrumb"><a data-tr="Tüm haftalar" href="../index.html#week-05">All weeks</a> / <span data-tr="Hafta 05">Week 05</span></div>
+<div class="language-switch" role="group" aria-label="Language / Dil">
+<button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true" disabled>EN</button>
+<button type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="false" disabled>TR</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p>Enable JavaScript for the activities and language switch.<br>Alıştırmalar ve dil seçimi için JavaScript’i etkinleştirin.</p></noscript>
+<section class="lesson active" id="overview" aria-labelledby="overview-title">
+<p data-tr="Hafta 05 / 00" class="eyebrow">Week 05 / 00</p>
+<h1 data-tr="Fonksiyonlar" id="overview-title" tabindex="-1">Functions</h1>
+<p data-tr="İki sınıfta geçme puanları farklı. Hangi satırlar ortak kullanılabilir?">Two classes use different pass marks. Which lines should be shared?</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Tek sınıf">One class</h3>
+<pre lang="en"><code>scores = [45, 60, 85]
+count = 0
+for score in scores:
+    if score &gt;= 60:
+        count += 1
+print(count)</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>2</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Tek tanım, iki sınıf">One definition, two classes</h3>
+<pre lang="en"><code>def count_passing(scores, pass_mark):
+    count = 0
+    for score in scores:
+        if score &gt;= pass_mark:
+            count += 1
+    return count
+
+group_a = count_passing([45, 60, 85], 60)
+group_b = count_passing([70, 80, 90], 85)
+print(group_a + group_b)</code></pre>
+<div class="prediction" data-output="3"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>3</samp></pre></details>
+<div class="sample-links"><a href="src/passing_scores.py" download>passing_scores.py ↓</a></div>
+</article>
+</div>
+</section>
+<section class="lesson" id="calls" aria-labelledby="calls-title">
+<p data-tr="Hafta 05 / 01" class="eyebrow">Week 05 / 01</p>
+<h2 data-tr="Tanımlama ve çağırma" id="calls-title" tabindex="-1">Define and call</h2>
+<p data-tr="Ekrana yazılan satırların sırasını izleyin. Çağrı yapıldığında program fonksiyonun gövdesine geçer.">Follow the order of the printed lines. A call transfers control to the function body.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Şimdi tanımla, sonra çağır">Define now, call later</h3>
+<pre lang="en"><code>def ring_bell():
+    print("Bell")
+
+print("Ready")
+ring_bell()
+print("Finished")</code></pre>
+<div class="prediction" data-output="Ready
+Bell
+Finished"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Ready
+Bell
+Finished</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Her koltuk için bir çağrı">One call per seat</h3>
+<pre lang="en"><code>def show_seat(seat):
+    print(f"Seat {seat}")
+
+for seat in ["A2", "B4"]:
+    show_seat(seat)</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Seat A2
+Seat B4</samp></pre></details>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Fonksiyonu bir değişkende saklama">Saving a function</h3>
+<pre lang="en"><code>def start_timer():
+    print("Timer started")
+
+action = start_timer  # No call yet.
+print("Ready")
+action()</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Ready
+Timer started</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Çağrının yapıldığı yere dönme">Return to the caller</h3>
+<pre lang="en"><code>def show_ticket(number):
+    print(f"Ticket {number}")
+
+print("Queue open")
+show_ticket(12)
+show_ticket(13)
+print("Queue closed")</code></pre>
+<div class="prediction" data-output="Queue open
+Ticket 12
+Ticket 13
+Queue closed"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Queue open
+Ticket 12
+Ticket 13
+Queue closed</samp></pre></details>
+</article>
+</div>
+</section>
+<section class="lesson" id="arguments" aria-labelledby="arguments-title">
+<p data-tr="Hafta 05 / 02" class="eyebrow">Week 05 / 02</p>
+<h2 data-tr="Parametreler ve argümanlar" id="arguments-title" tabindex="-1">Parameters and arguments</h2>
+<p data-tr="Parametre, tanımdaki isimdir. Çağrı sırasında her argüman ilgili parametreye bir değer verir.">A parameter is a name in the definition. Each argument supplies a value for a call.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Saatlik otopark ücreti">Hourly parking fee</h3>
+<pre lang="en"><code>def parking_fee(hours, hourly_rate):
+    return hours * hourly_rate
+
+print(parking_fee(3, 20))
+print(parking_fee(1, 35))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>60
+35</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Varsayılan teslimat ücreti">Default delivery fee</h3>
+<pre lang="en"><code>def order_total(subtotal, delivery=15):
+    return subtotal + delivery
+
+print(order_total(80))
+print(order_total(80, delivery=0))</code></pre>
+<div class="prediction" data-output="95
+80"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>95
+80</samp></pre></details>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Anahtar sözcüklü argümanlar">Keyword arguments</h3>
+<pre lang="en"><code>def minutes_left(duration, elapsed):
+    return duration - elapsed
+
+print(minutes_left(50, 12))
+print(minutes_left(elapsed=12, duration=50))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>38
+38</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Konumsal argümanlar">Positional arguments</h3>
+<pre lang="en"><code>def route(origin, destination):
+    return f"{origin} -&gt; {destination}"
+
+print(route("Depot", "Library"))
+print(route("Library", "Depot"))</code></pre>
+<div class="prediction" data-output="Depot -&gt; Library
+Library -&gt; Depot"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Depot -&gt; Library
+Library -&gt; Depot</samp></pre></details>
+</article>
+</div>
+<div class="activity" id="parking-lab" hidden>
+<div class="activity-head"><h3 data-tr="Otopark ücretini izle">Trace a parking fee</h3></div>
+<div class="activity-body"><p data-tr="Süreyi ve ücreti değiştirin. Parametrelerin aldığı değerleri görmek için çağrıda adım adım ilerleyin.">Change the hours and rate. Step into the call to see which value each parameter receives.</p>
+<div class="fields">
+<label class="field"><span data-tr="Süre (0–24 saat)">Hours (0–24)</span><input name="hours" type="number" value="3" min="0" max="24" step="1"></label>
+<label class="field"><span data-tr="Saatlik ücret (0–100)">Hourly rate (0–100)</span><input name="rate" type="number" value="20" min="0" max="100" step="1"></label>
+</div>
+<div class="trace-layout"><ol class="code-lines" lang="en"></ol><div class="trace-state">
+<h3 data-tr="Etkin çağrı">Current call</h3>
+<pre class="locals" lang="en">—</pre>
+<div class="output"><small><span data-tr="Ekran çıktısı">Printed output</span></small><code class="stdout" lang="en">—</code></div>
+</div></div><div class="controls"></div><p class="trace-status" role="status"></p></div></div>
+</section>
+<section class="lesson" id="returns" aria-labelledby="returns-title">
+<p data-tr="Hafta 05 / 03" class="eyebrow">Week 05 / 03</p>
+<h2 data-tr="return ve print" id="returns-title" tabindex="-1">return and print</h2>
+<p data-tr="Ekranda ne görüneceğini ve çağrının hangi değeri döndüreceğini tahmin edin.">Predict what appears on the screen and what the caller receives.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Sonraki hesaplama için bir değer">A value for the next calculation</h3>
+<pre lang="en"><code>def line_total(price, quantity):
+    return price * quantity
+
+amount = line_total(12, 3)
+print(amount + 4)  # Add delivery.</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>40</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Yalnızca ekrana yazdıran fonksiyon">A function that only prints</h3>
+<pre lang="en"><code>def show_total(price, quantity):
+    print(price * quantity)
+
+amount = show_total(12, 3)
+print(amount)</code></pre>
+<div class="prediction" data-output="36
+None"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>36
+None</samp></pre></details>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Geçersiz girdide çıkış">Exit on invalid input</h3>
+<pre lang="en"><code>def ticket_price(age):
+    if age &lt; 0:
+        return None
+    if age &lt; 12:
+        return 5
+    return 10
+
+print(ticket_price(12))
+print(ticket_price(-1))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>10
+None</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Dönüş değeri eksik olan dal">A missing return path</h3>
+<pre lang="en"><code>def stock_label(quantity):
+    if quantity == 0:
+        return "Empty"
+
+print(stock_label(0))
+print(stock_label(5))</code></pre>
+<div class="prediction" data-output="Empty
+None"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Empty
+None</samp></pre></details>
+</article>
+</div>
+<div class="activity" id="receipt-lab" hidden>
+<div class="activity-head"><h3 data-tr="return ile print arasındaki farkı izle">Switch between return and print</h3></div>
+<div class="activity-body"><p data-tr="Çağrı aynı kalırken fonksiyonun son satırını değiştirin.">Keep the call the same. Change the last statement in the function.</p>
+<div class="fields">
+<label class="field"><span data-tr="Son ifade">Last statement</span><select name="mode"><option data-tr="return amount" value="return">return amount</option><option data-tr="print(amount)" value="print">print(amount)</option></select></label>
+<label class="field"><span data-tr="Adet (1–10)">Quantity (1–10)</span><input name="quantity" type="number" value="3" min="1" max="10" step="1"></label>
+</div>
+<div class="trace-layout"><ol class="code-lines" lang="en"></ol><div class="trace-state">
+<h3 data-tr="Etkin çağrı">Current call</h3>
+<pre class="locals" lang="en">—</pre>
+<div class="output"><small><span data-tr="Ekran çıktısı">Printed output</span></small><code class="stdout" lang="en">—</code></div>
+</div></div><div class="controls"></div><p class="trace-status" role="status"></p></div></div>
+</section>
+<section class="lesson" id="scope" aria-labelledby="scope-title">
+<p data-tr="Hafta 05 / 04" class="eyebrow">Week 05 / 04</p>
+<h2 data-tr="Yerel değişkenler ve erken dönüş" id="scope-title" tabindex="-1">Local variables and early return</h2>
+<p data-tr="Her çağrıda count değerinin sıfırdan başladığını izleyin. Sonra return satırını döngünün içine alın.">Watch count start at zero on each call. Then move return inside the loop.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="İki çağrı, ayrı sayaçlar">Two calls, separate counters</h3>
+<pre lang="en"><code>def count_occurrences(values, target):
+    count = 0
+    for value in values:
+        if value == target:
+            count += 1
+    return count
+
+print(count_occurrences(["P1", "P1", "P2"], "P1"))
+print(count_occurrences([], "P1"))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>2
+0</samp></pre></details>
+<div class="sample-links"><a href="src/count_occurrences.py" download>count_occurrences.py ↓</a></div>
+</article>
+<article class="code-example">
+<h3 data-tr="Yerel değişkene atama">A local assignment</h3>
+<pre lang="en"><code>def next_ticket(number):
+    number += 1
+    return number
+
+number = 8
+print(next_ticket(number))
+print(number)</code></pre>
+<div class="prediction" data-output="9
+8"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>9
+8</samp></pre></details>
+</article>
+</div>
+<div class="activity" id="scores-lab" hidden>
+<div class="activity-head"><h3 data-tr="İki sınıfın sonuçlarını izle">Follow two class reports</h3></div>
+<div class="activity-body"><p data-tr="Hangi puanlar inceleniyor? İki girintiyi karşılaştırın ve sınıflardan birini boş bırakmayı deneyin.">Which scores are visited? Compare the two indentations and try an empty class.</p>
+<div class="fields">
+<label class="field"><span data-tr="A sınıfının puanları">Class A scores</span><input name="groupA" type="text" value="45, 60, 85" maxlength="40"></label>
+<label class="field"><span data-tr="B sınıfının puanları">Class B scores</span><input name="groupB" type="text" value="70, 80, 90" maxlength="40"></label>
+<label class="field"><span data-tr="return satırının yeri">Return position</span><select name="placement"><option data-tr="Döngüden sonra" value="after">After the loop</option><option data-tr="Döngünün içinde" value="inside">Inside the loop</option></select></label>
+</div>
+<div class="trace-layout"><ol class="code-lines" lang="en"></ol><div class="trace-state">
+<h3 data-tr="Etkin çağrı">Current call</h3>
+<pre class="locals" lang="en">—</pre>
+<div class="output"><small><span data-tr="Ekran çıktısı">Printed output</span></small><code class="stdout" lang="en">—</code></div>
+</div></div><div class="controls"></div><p class="trace-status" role="status"></p></div></div>
+</section>
+<section class="lesson" id="composition" aria-labelledby="composition-title">
+<p data-tr="Hafta 05 / 05" class="eyebrow">Week 05 / 05</p>
+<h2 data-tr="Bir fonksiyondan diğerini çağırma" id="composition-title" tabindex="-1">Calling one function from another</h2>
+<p data-tr="Bir mağaza her kutuya dört bardak koyuyor. Paketleme giderini kutu sayısından hesaplayın.">A shop packs four cups per box. Use the box count to calculate the packing cost.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Son kutu tam dolmasa da sayılır">Charge for the last partial box</h3>
+<pre lang="en"><code>def boxes_needed(cups):
+    return (cups + 3) // 4
+
+print(boxes_needed(4))
+print(boxes_needed(5))</code></pre>
+<div class="prediction" data-output="1
+2"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>1
+2</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Yardımcı fonksiyon kullanma">Use a helper function</h3>
+<pre lang="en"><code>def boxes_needed(cups):
+    return (cups + 3) // 4
+
+def packing_cost(cups, box_price):
+    boxes = boxes_needed(cups)
+    return boxes * box_price
+
+print(packing_cost(9, 5))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>15</samp></pre></details>
+<div class="sample-links"><a href="src/packing_cost.py" download>packing_cost.py ↓</a></div>
+</article>
+</div>
+<div class="activity" id="boxes-lab" hidden>
+<div class="activity-head"><h3 data-tr="İç içe çağrıyı izle">Trace a nested call</h3></div>
+<div class="activity-body"><p data-tr="Dokuz bardakta hangi fonksiyon 3 döndürür, hangisi toplam gideri döndürür?">At nine cups, which function returns 3, and which returns the final cost?</p>
+<div class="fields">
+<label class="field"><span data-tr="Bardak sayısı (0–40)">Cups (0–40)</span><input name="cups" type="number" value="9" min="0" max="40" step="1"></label>
+<label class="field"><span data-tr="Kutu başına gider (0–20)">Cost per box (0–20)</span><input name="price" type="number" value="5" min="0" max="20" step="1"></label>
+</div>
+<div class="trace-layout"><ol class="code-lines" lang="en"></ol><div class="trace-state">
+<h3 data-tr="Etkin çağrı">Current call</h3>
+<pre class="locals" lang="en">—</pre>
+<div class="output"><small><span data-tr="Ekran çıktısı">Printed output</span></small><code class="stdout" lang="en">—</code></div>
+</div></div><div class="controls"></div><p class="trace-status" role="status"></p></div></div>
+</section>
+<section class="lesson" id="applications" aria-labelledby="applications-title">
+<p data-tr="Hafta 05 / 06" class="eyebrow">Week 05 / 06</p>
+<h2 data-tr="Günlük hayattan fonksiyonlar" id="applications-title" tabindex="-1">Everyday functions</h2>
+<p data-tr="Her örneği ikinci bir girdiyle deneyin. Hangi argümanlar sonucu değiştiriyor?">Use each example with a second input. Which arguments change the result?</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Teslimat ücreti">Delivery quote</h3>
+<pre lang="en"><code>def delivery_fee(distance_km, pickup=False):
+    if pickup:
+        return 0
+    if distance_km &lt;= 5:
+        return 12
+    return 12 + (distance_km - 5) * 2
+
+print(delivery_fee(5))
+print(delivery_fee(8))
+print(delivery_fee(8, pickup=True))</code></pre>
+<div class="prediction" data-output="12
+18
+0"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>12
+18
+0</samp></pre></details>
+<div class="sample-links"><a href="src/delivery_quote.py" download>delivery_quote.py ↓</a></div>
+</article>
+<article class="code-example">
+<h3 data-tr="Sonraki otobüs">Next bus</h3>
+<pre lang="en"><code>def next_departure(departures, now):
+    for minute in departures:
+        if minute &gt;= now:
+            return minute
+    return None
+
+# Sorted minutes after midnight.
+times = [480, 495, 510]
+print(next_departure(times, 490))
+print(next_departure(times, 520))</code></pre>
+<div class="prediction" data-output="495
+None"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>495
+None</samp></pre></details>
+<div class="sample-links"><a href="src/bus_schedule.py" download>bus_schedule.py ↓</a></div>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Sensör uyarısı">Sensor warning</h3>
+<pre lang="en"><code>def needs_warning(readings, limit):
+    for value in readings:
+        if value &gt; limit:
+            return True
+    return False
+
+print(needs_warning([19, 21, 24], 24))
+print(needs_warning([19, 25], 24))</code></pre>
+<div class="prediction" data-output="False
+True"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>False
+True</samp></pre></details>
+<div class="sample-links"><a href="src/sensor_warning.py" download>sensor_warning.py ↓</a></div>
+</article>
+<article class="code-example">
+<h3 data-tr="Kütüphaneden ödünç alma">Library loan</h3>
+<pre lang="en"><code>def overdue_days(days_kept, allowed=14):
+    return max(0, days_kept - allowed)
+
+print(overdue_days(9))
+print(overdue_days(18))
+print(overdue_days(18, allowed=21))</code></pre>
+<div class="prediction" data-output="0
+4
+0"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>0
+4
+0</samp></pre></details>
+<div class="sample-links"><a href="src/library_loan.py" download>library_loan.py ↓</a></div>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Kişi adını düzenleme">Normalize a contact name</h3>
+<pre lang="en"><code>def contact_name(first, last):
+    return f"{first.strip()} {last.strip()}"
+
+print(contact_name(" Ada ", " Stone"))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Ada Stone</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Stok tamamlama">Restocking an item</h3>
+<pre lang="en"><code>def order_quantity(in_stock, target):
+    return max(0, target - in_stock)
+
+print(order_quantity(3, 10))
+print(order_quantity(12, 10))</code></pre>
+<div class="prediction" data-output="7
+0"></div>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>7
+0</samp></pre></details>
+</article>
+</div>
+</section>
+<section class="lesson" id="practice" aria-labelledby="practice-title">
+<p data-tr="Hafta 05 / 07" class="eyebrow">Week 05 / 07</p>
+<h2 data-tr="Fonksiyon yazma ve sınama" id="practice-title" tabindex="-1">Write and test a function</h2>
+<p data-tr="İki fonksiyonu da bilgisayarınızda yazın. Beklenen sonuçlarla kodunuzu sınayın.">Write both functions locally. Use the expected results to check your work.</p>
+<div class="grid-2 examples">
+<article class="code-example"><h3 data-tr="Eşleşen ölçümleri sayın">Count matching readings</h3>
+<pre lang="en"><code>def count_occurrences(values, target):
+    # Count every match, including repeats.
+    pass
+
+# Expected results:
+# count_occurrences([3, 7, 3], 3) -&gt; 2
+# count_occurrences([1, 2], 3) -&gt; 0
+# count_occurrences([], 3) -&gt; 0</code></pre></article>
+<article class="code-example"><h3 data-tr="Kiralama ücretini hesaplayın">Calculate a rental fee</h3>
+<pre lang="en"><code>def rental_fee(minutes):
+    # First 10 minutes are free.
+    # Each additional minute costs 2 credits.
+    pass
+
+# Expected results:
+# rental_fee(0) -&gt; 0
+# rental_fee(10) -&gt; 0
+# rental_fee(11) -&gt; 2
+# rental_fee(30) -&gt; 40</code></pre></article>
+</div>
+<div class="activity" id="rental-lab" hidden>
+<div class="activity-head"><h3 data-tr="Kiralama süresini sınayın">Test a rental duration</h3></div>
+<div class="activity-body"><p data-tr="Kiralama kuralına uygun dönüş ifadesini seçin. 0, 10 ve 11 dakikayı sınayın.">Pick the return expression that matches the rental rules. Test 0, 10 and 11 minutes.</p>
+<div class="fields">
+<label class="field"><span data-tr="Dakika (0–60)">Minutes (0–60)</span><input name="minutes" type="number" value="11" min="0" max="60" step="1"></label>
+<label class="field"><span data-tr="Dönüş ifadesi">Return expression</span><select name="formula"><option data-tr="minutes * 2" value="all">minutes * 2</option><option data-tr="max(0, minutes - 10) * 2" value="paid">max(0, minutes - 10) * 2</option><option data-tr="(minutes - 10) * 2" value="negative">(minutes - 10) * 2</option></select></label>
+</div>
+<div class="trace-layout"><ol class="code-lines" lang="en"></ol><div class="trace-state">
+<h3 data-tr="Etkin çağrı">Current call</h3>
+<pre class="locals" lang="en">—</pre>
+<div class="output"><small><span data-tr="Ekran çıktısı">Printed output</span></small><code class="stdout" lang="en">—</code></div>
+</div></div><div class="controls"></div><p class="trace-status" role="status"></p></div></div>
+</section>
+<section class="lesson" id="recursion" aria-labelledby="recursion-title">
+<p data-tr="Hafta 05 / 08" class="eyebrow">Week 05 / 08</p>
+<h2 data-tr="Özyineleme · Geri sayım sorusu" id="recursion-title" tabindex="-1">Recursion · Countdown challenge</h2>
+<p data-tr="Başlangıç kodu ilk sayıyı yazdırıp duruyor. Durma koşulunu değiştirerek negatif olmayan n sayısından 0’a kadar bütün sayıları yazdırın. Bunun için koddaki özyinelemeli çağrıyı kullanın.">The starter stops after the first number. Change the stopping condition so countdown prints every integer from n to 0. Use the recursive call already in the code.</p>
+<div class="grid-2 examples">
+<article class="code-example"><h3 data-tr="Başlangıç kodu">Starting code</h3>
+<pre lang="en"><code>def countdown(n):
+    print(n)
+    stop_here = True  # TODO: Choose a condition on n.
+    if stop_here:
+        return
+    countdown(n - 1)
+
+countdown(3)</code></pre></article>
+<article class="code-example"><h3 data-tr="countdown(3) için beklenen çıktı">Expected output for countdown(3)</h3>
+<pre lang="en"><samp>3
+2
+1
+0</samp></pre></article>
+</div>
+<ol class="compact">
+<li data-tr="countdown(0) ne yazdırmalı? Çağrılar hangi değerde sonlanmalı?">What should countdown(0) print? At which value must the calls stop?</li>
+<li data-tr="Özyinelemeli çağrıya verilen argüman bu değere nasıl yaklaşıyor?">How does the argument of the recursive call bring it closer to that value?</li>
+<li data-tr="Fonksiyonu tamamladıktan sonra 0, 1 ve 3 ile sınayın. Her denemede toplam kaç çağrı yapılıyor?">After you finish the function, test it with 0, 1 and 3. How many calls occur in each case?</li>
+</ol>
+<div class="sample-links"><a href="src/countdown_starter.py" download>countdown_starter.py ↓</a></div>
+</section>
+<footer class="lesson-footer" hidden>
+<button data-tr="← Önceki" type="button" id="previous">← Previous</button>
+<small id="position"></small>
+<button data-tr="Sonraki bölüm →" type="button" id="next" class="primary">Next section →</button>
+</footer>
+</main></div>
+</body>
+</html>

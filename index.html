@@ -40,7 +40,7 @@
     .list-label { font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
     .week-tabs { display:grid; gap:14px; }
     .week-tab { --week-color:#235a46; --week-soft:#e7eee6; width:100%; padding:22px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
-    .week-tab[data-week="week-04"] { --week-color:#6650c8; --week-soft:#eeebfc; }
+    .week-tab[data-week="week-05"], .week-tab[data-week="week-04"] { --week-color:#6650c8; --week-soft:#eeebfc; }
     .week-tab[data-week="week-03"] { --week-color:#16787c; --week-soft:#e4f2f1; }
     .week-tab[data-week="week-02"] { --week-color:#6650c8; --week-soft:#eeebfc; }
     .quiz-link { --week-color:#4b36a4; display:block; margin-top:14px; text-decoration:none; }
@@ -58,7 +58,7 @@
     .next-week { margin:22px 0 0; padding:18px 0 0; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
     .next-week strong { display:block; color:var(--ink); font-size:12px; margin-bottom:5px; }
     .detail-panel { --accent:#235a46; --soft:#e7eee6; border:1px solid var(--line); background:var(--card); border-radius:16px; overflow:hidden; min-width:0; }
-    .detail-panel.week-four { --accent:#6650c8; --soft:#eeebfc; }
+    .detail-panel.week-five, .detail-panel.week-four { --accent:#6650c8; --soft:#eeebfc; }
     .detail-panel.week-three { --accent:#16787c; --soft:#e4f2f1; }
     .detail-panel.week-two { --accent:#6650c8; --soft:#eeebfc; }
     .detail-head { padding:30px 32px 24px; border-top:5px solid var(--accent); }
@@ -112,7 +112,7 @@
         <h1 data-tr="Haftalık dersler">Weekly lectures</h1>
         <p data-tr="Konuları, etkileşimli uygulamaları ve Python örneklerini görmek için bir hafta seçin.">Select a week to view its topics, interactive practices, and Python examples.</p>
       </div>
-      <div class="course-count"><strong>04</strong><span data-tr="hazır ders">available lectures</span></div>
+      <div class="course-count"><strong>05</strong><span data-tr="hazır ders">available lectures</span></div>
     </div>
     <noscript><p>All weeks are listed below. Open a lecture using its link.<br>Tüm haftalar aşağıda listelenmiştir. Bağlantısıyla bir dersi açabilirsiniz.</p></noscript>
     <div class="selector">
@@ -142,6 +142,12 @@
             <span class="week-name" data-tr="Döngüler">Loops</span>
             <span class="week-summary" data-tr="for, while, range(), sayaçlar, filtreleme ve iç içe döngüler için kod örnekleri.">Code examples for for, while, range(), counters, filtering, and nested loops.</span>
             <span class="week-meta"><span data-tr="11 bölüm">11 sections</span><span data-tr="12 Python örneği">12 Python samples</span></span>
+          </button>
+          <button class="week-tab" id="tab-week-05" type="button" role="tab" data-week="week-05" aria-controls="week-05" aria-selected="false" tabindex="-1" disabled>
+            <span class="week-top"><span><span class="week-label" data-tr="Hafta">Week</span> <span class="week-number">05</span></span><span class="selection-mark" aria-hidden="true">✓</span></span>
+            <span class="week-name" data-tr="Fonksiyonlar">Functions</span>
+            <span class="week-summary" data-tr="Parametreler, dönüş değerleri, yerel değişkenler ve iç içe çağrılar.">Parameters, return values, local variables, and nested calls.</span>
+            <span class="week-meta"><span data-tr="9 bölüm">9 sections</span><span data-tr="8 Python dosyası">8 Python files</span></span>
           </button>
         </div>
         <a class="week-tab quiz-link" href="quiz-01/index.html">
@@ -287,6 +293,46 @@
             <div class="sample-list"><a href="week-04/src/for_collections.py" download>for_collections.py</a><a href="week-04/src/range_examples.py" download>range_examples.py</a><a href="week-04/src/accumulators.py" download>accumulators.py</a><a href="week-04/src/filter_scores.py" download>filter_scores.py</a><a href="week-04/src/while_countdown.py" download>while_countdown.py</a><a href="week-04/src/sentinel_input.py" download>sentinel_input.py</a><a href="week-04/src/loop_control.py" download>loop_control.py</a><a href="week-04/src/debug_loops.py" download>debug_loops.py</a><a href="week-04/src/nested_loops.py" download>nested_loops.py</a><a href="week-04/src/score_report.py" download>score_report.py</a><a href="week-04/src/shopping_basket.py" download>shopping_basket.py</a><a href="week-04/src/number_guessing.py" download>number_guessing.py</a></div>
           </div>
           <div class="detail-footer"><small data-tr="Kod örnekleri ve etkileşimli alıştırmalar">Code examples and interactive exercises</small><a class="open-lecture" href="week-04/index.html"><span data-tr="Hafta 04 dersini aç">Open Week 04 lecture</span><span aria-hidden="true">↗</span></a></div>
+        </section>
+        <section class="detail-panel week-five" id="week-05" role="tabpanel" aria-labelledby="tab-week-05" tabindex="0">
+          <div class="detail-head">
+            <p class="eyebrow" data-tr="Hafta 05 / Python">Week 05 / Python</p>
+            <h2 data-tr="Fonksiyonlar">Functions</h2>
+            <p data-tr="Bir çağrıyı parametrelerin değer almasından sonucun çağırana dönmesine kadar izleyin.">Follow a call from its arguments to the value returned to the caller.</p>
+            <div class="detail-meta"><span data-tr="9 bölüm">9 sections</span><span data-tr="8 Python dosyası">8 Python files</span><span data-tr="EN / TR ders notları">EN / TR notes</span></div>
+          </div>
+          <div class="concept-track" aria-label="Packing cost example" data-tr-label="Paketleme gideri örneği">
+            <div class="concept-step"><small data-tr="Çağrı">Call</small><code>packing_cost(9, 5)</code></div><span class="concept-arrow" aria-hidden="true">→</span>
+            <div class="concept-step"><small data-tr="Kutu sayısı">Boxes</small><code>boxes_needed(9) → 3</code></div><span class="concept-arrow" aria-hidden="true">→</span>
+            <div class="concept-step"><small data-tr="Sonuç">Result</small><code>15</code></div>
+          </div>
+          <div class="detail-body">
+            <h3 data-tr="Konular · Bölüme doğrudan geçin">Topics · Jump to a section</h3>
+            <ol class="topic-list">
+              <li><a href="week-05/index.html#calls" data-tr="Tanımlama ve çağırma">Define and call</a></li>
+              <li><a href="week-05/index.html#arguments" data-tr="Parametreler ve argümanlar">Parameters and arguments</a></li>
+              <li><a href="week-05/index.html#returns" data-tr="return ve print">return and print</a></li>
+              <li><a href="week-05/index.html#scope" data-tr="Yerel değişkenler ve erken dönüş">Local variables and early return</a></li>
+              <li><a href="week-05/index.html#composition" data-tr="Bir fonksiyondan diğerini çağırma">Calling one function from another</a></li>
+              <li><a href="week-05/index.html#applications" data-tr="Günlük hayattan fonksiyonlar">Everyday functions</a></li>
+              <li><a href="week-05/index.html#practice" data-tr="Fonksiyon yazma ve sınama">Write and test a function</a></li>
+              <li><a href="week-05/index.html#recursion" data-tr="Özyineleme · Geri sayım sorusu">Recursion · Countdown challenge</a></li>
+            </ol>
+            <h3 data-tr="Öne çıkan uygulamalar">Practice highlights</h3>
+            <ul class="practice-list"><li data-tr="return ile print arasındaki farkı izleme">Compare return and print</li><li data-tr="Geçen öğrencileri iki sınıfta sayma">Count passing scores in two classes</li><li data-tr="Kutu sayısından paketleme giderini hesaplama">Calculate packing costs from box counts</li></ul>
+            <h3 data-tr="Python dosyaları · İndir">Python files · Download</h3>
+            <div class="sample-list">
+              <a href="week-05/src/bus_schedule.py" download>bus_schedule.py</a>
+              <a href="week-05/src/count_occurrences.py" download>count_occurrences.py</a>
+              <a href="week-05/src/countdown_starter.py" download>countdown_starter.py</a>
+              <a href="week-05/src/delivery_quote.py" download>delivery_quote.py</a>
+              <a href="week-05/src/library_loan.py" download>library_loan.py</a>
+              <a href="week-05/src/packing_cost.py" download>packing_cost.py</a>
+              <a href="week-05/src/passing_scores.py" download>passing_scores.py</a>
+              <a href="week-05/src/sensor_warning.py" download>sensor_warning.py</a>
+            </div>
+          </div>
+          <div class="detail-footer"><small data-tr="Kod örnekleri ve etkileşimli alıştırmalar">Code examples and interactive exercises</small><a class="open-lecture" href="week-05/index.html"><span data-tr="Hafta 05 dersini aç">Open Week 05 lecture</span><span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
     </div>
