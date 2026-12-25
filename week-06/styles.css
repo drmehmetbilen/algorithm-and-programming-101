@@ -1,0 +1,47 @@
+/* Week 4 supplies the page layout, code blocks and activity controls. */
+.lesson > p:not(.eyebrow), .code-example + p { color:var(--muted); max-width:78ch; }
+.code-example + p { margin-top:16px; }
+.code-example details { margin-top:8px; padding-top:6px; }
+.code-example samp { font:14px/1.6 var(--mono); color:#bdeee5; }
+.trace .controls { margin-top:0; }
+.trace-status:not(:empty) { margin-bottom:14px; }
+.trace-status:empty, .cells:empty { display:none; }
+.progress { margin-left:auto; font:13px var(--mono); color:var(--muted); }
+.state { display:grid; gap:6px; font:14px/1.6 var(--mono); overflow-wrap:anywhere; }
+.stack > div { padding:7px 10px; border-left:3px solid #a69ad4; background:var(--soft); border-radius:4px; }
+.stack > div:last-child { border-color:#12827a; color:#0d5d5a; background:#dcf4ef; font-weight:600; }
+.trace .code-lines li { white-space:pre-wrap; overflow-wrap:anywhere; padding-right:8px; }
+.cells { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; font:16px var(--mono); }
+.cells > div { display:grid; gap:5px; min-width:46px; text-align:center; padding:7px 4px; border:1px solid #c4cbea; border-radius:7px; background:var(--paper); }
+.cells small { font-size:11px; }
+.cells .inspected { background:var(--accent); color:white; border-color:var(--dark); }
+.cells .discarded { color:var(--muted); border-style:dashed; background:white; text-decoration:line-through; }
+.cells .found { background:#0d726d; color:white; border-color:#0a5a56; font-weight:bold; }
+.answers { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.answers > div { padding:12px; display:grid; gap:5px; font-size:13px; color:var(--muted); background:var(--soft); border-radius:8px; }
+.answers code { color:var(--dark); font-size:18px; }
+
+.size-control { flex:1; min-width:160px; }
+#size { padding:0; accent-color:var(--accent); cursor:pointer; }
+.plot-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr); gap:20px; align-items:center; }
+#plot { width:100%; display:block; }
+#plot line { stroke:var(--line); }
+#plot line.marker { stroke:var(--ink); stroke-dasharray:4 3; }
+#plot text { font:14px var(--mono); fill:var(--muted); }
+#plot polyline { fill:none; stroke-width:2.5; }
+#plot circle { stroke:white; stroke-width:1.5; }
+.counts > div { display:grid; align-items:center; grid-template-columns:74px 1fr auto; gap:8px; padding:10px; border-bottom:1px solid var(--line); font-size:14px; border-left:4px solid var(--series); }
+.counts > div:nth-child(1) { --series:#3261b1; }
+.counts > div:nth-child(2) { --series:#0b766e; }
+.counts > div:nth-child(3) { --series:#674ac2; }
+.counts > div:nth-child(4) { --series:#b54326; }
+.counts > div.off { border-left-color:transparent; }
+.counts output { font:bold 17px var(--mono); color:var(--series); }
+@media(max-width:1000px) { .plot-layout { grid-template-columns:1fr; } }
+@media(max-width:600px) {
+  .answers { grid-template-columns:1fr 1fr; }
+  .controls button, .lesson-footer button { font-size:14px; padding:8px 10px; }
+  .trace .code-lines { font-size:12px; }
+  .trace .code-lines li { padding-left:6px; }
+  .trace .code-lines li::before { width:20px; }
+}

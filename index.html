@@ -40,7 +40,7 @@
     .list-label { font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
     .week-tabs { display:grid; gap:14px; }
     .week-tab { --week-color:#235a46; --week-soft:#e7eee6; width:100%; padding:22px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
-    .week-tab[data-week="week-05"], .week-tab[data-week="week-04"] { --week-color:#6650c8; --week-soft:#eeebfc; }
+    .week-tab[data-week="week-06"], .week-tab[data-week="week-05"], .week-tab[data-week="week-04"] { --week-color:#6650c8; --week-soft:#eeebfc; }
     .week-tab[data-week="week-03"] { --week-color:#16787c; --week-soft:#e4f2f1; }
     .week-tab[data-week="week-02"] { --week-color:#6650c8; --week-soft:#eeebfc; }
     .quiz-link { --week-color:#4b36a4; display:block; margin-top:14px; text-decoration:none; }
@@ -58,7 +58,7 @@
     .next-week { margin:22px 0 0; padding:18px 0 0; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
     .next-week strong { display:block; color:var(--ink); font-size:12px; margin-bottom:5px; }
     .detail-panel { --accent:#235a46; --soft:#e7eee6; border:1px solid var(--line); background:var(--card); border-radius:16px; overflow:hidden; min-width:0; }
-    .detail-panel.week-five, .detail-panel.week-four { --accent:#6650c8; --soft:#eeebfc; }
+    .detail-panel.week-six, .detail-panel.week-five, .detail-panel.week-four { --accent:#6650c8; --soft:#eeebfc; }
     .detail-panel.week-three { --accent:#16787c; --soft:#e4f2f1; }
     .detail-panel.week-two { --accent:#6650c8; --soft:#eeebfc; }
     .detail-head { padding:30px 32px 24px; border-top:5px solid var(--accent); }
@@ -112,7 +112,7 @@
         <h1 data-tr="Haftalık dersler">Weekly lectures</h1>
         <p data-tr="Konuları, etkileşimli uygulamaları ve Python örneklerini görmek için bir hafta seçin.">Select a week to view its topics, interactive practices, and Python examples.</p>
       </div>
-      <div class="course-count"><strong>05</strong><span data-tr="hazır ders">available lectures</span></div>
+      <div class="course-count"><strong>06</strong><span data-tr="hazır ders">available lectures</span></div>
     </div>
     <noscript><p>All weeks are listed below. Open a lecture using its link.<br>Tüm haftalar aşağıda listelenmiştir. Bağlantısıyla bir dersi açabilirsiniz.</p></noscript>
     <div class="selector">
@@ -148,6 +148,12 @@
             <span class="week-name" data-tr="Fonksiyonlar">Functions</span>
             <span class="week-summary" data-tr="Parametreler, dönüş değerleri, yerel değişkenler ve iç içe çağrılar.">Parameters, return values, local variables, and nested calls.</span>
             <span class="week-meta"><span data-tr="9 bölüm">9 sections</span><span data-tr="8 Python dosyası">8 Python files</span></span>
+          </button>
+          <button class="week-tab" id="tab-week-06" type="button" role="tab" data-week="week-06" aria-controls="week-06" aria-selected="false" tabindex="-1" disabled>
+            <span class="week-top"><span><span class="week-label" data-tr="Hafta">Week</span> <span class="week-number">06</span></span><span class="selection-mark" aria-hidden="true">✓</span></span>
+            <span class="week-name" data-tr="Özyineleme ve arama">Recursion and search</span>
+            <span class="week-summary" data-tr="Çağrı yığını, doğrusal arama, Big O ve ikili arama.">The call stack, linear search, Big O and binary search.</span>
+            <span class="week-meta"><span data-tr="5 bölüm">5 sections</span><span data-tr="9 Python dosyası">9 Python files</span></span>
           </button>
         </div>
         <a class="week-tab quiz-link" href="quiz-01/index.html">
@@ -333,6 +339,44 @@
             </div>
           </div>
           <div class="detail-footer"><small data-tr="Kod örnekleri ve etkileşimli alıştırmalar">Code examples and interactive exercises</small><a class="open-lecture" href="week-05/index.html"><span data-tr="Hafta 05 dersini aç">Open Week 05 lecture</span><span aria-hidden="true">↗</span></a></div>
+        </section>
+        <section class="detail-panel week-six" id="week-06" role="tabpanel" aria-labelledby="tab-week-06" tabindex="0">
+          <div class="detail-head">
+            <p class="eyebrow" data-tr="Hafta 06 / Python">Week 06 / Python</p>
+            <h2 data-tr="Özyineleme ve arama">Recursion and search</h2>
+            <p data-tr="Bir fonksiyon kendini çağırdığında ne olur? Listede bir değeri bulmak için kaç elemanı kontrol ederiz?">What happens when a function calls itself? How many items do we check to find a value in a list?</p>
+            <div class="detail-meta"><span data-tr="5 bölüm">5 sections</span><span data-tr="9 Python dosyası">9 Python files</span><span data-tr="EN / TR ders notları">EN / TR notes</span></div>
+          </div>
+          <div class="concept-track" aria-label="Factorial example" data-tr-label="Faktöriyel örneği">
+            <div class="concept-step"><small data-tr="Çağrı">Call</small><code>factorial(4)</code></div><span class="concept-arrow" aria-hidden="true">→</span>
+            <div class="concept-step"><small data-tr="Özyinelemeli adım">Recursive step</small><code>4 * factorial(3)</code></div><span class="concept-arrow" aria-hidden="true">→</span>
+            <div class="concept-step"><small data-tr="Sonuç">Result</small><code>24</code></div>
+          </div>
+          <div class="detail-body">
+            <h3 data-tr="Konular · Bölüme doğrudan geçin">Topics · Jump to a section</h3>
+            <ol class="topic-list">
+              <li><a href="week-06/index.html#recursion" data-tr="Özyineleme">Recursion</a></li>
+              <li><a href="week-06/index.html#search" data-tr="Arama problemi">The search problem</a></li>
+              <li><a href="week-06/index.html#linear" data-tr="Doğrusal arama">Linear search</a></li>
+              <li><a href="week-06/index.html#complexity" data-tr="Verimlilik ve Big O">Efficiency and Big O</a></li>
+              <li><a href="week-06/index.html#binary" data-tr="İkili arama">Binary search</a></li>
+            </ol>
+            <h3 data-tr="Öne çıkan uygulamalar">Practice highlights</h3>
+            <ul class="practice-list"><li data-tr="Faktöriyel ve liste toplamında çağrıları izleme">Trace factorial and list sum calls</li><li data-tr="Girdi boyutuna göre işlem sayısını inceleme">Explore operation counts as input size changes</li><li data-tr="İkili aramada elenen elemanları görme">See which items binary search discards</li></ul>
+            <h3 data-tr="Python dosyaları · İndir">Python files · Download</h3>
+            <div class="sample-list">
+              <a href="week-06/src/binary_search.py" download>binary_search.py</a>
+              <a href="week-06/src/count_occurrences.py" download>count_occurrences.py</a>
+              <a href="week-06/src/countdown.py" download>countdown.py</a>
+              <a href="week-06/src/factorial.py" download>factorial.py</a>
+              <a href="week-06/src/linear_search.py" download>linear_search.py</a>
+              <a href="week-06/src/list_sum.py" download>list_sum.py</a>
+              <a href="week-06/src/operation_counts.py" download>operation_counts.py</a>
+              <a href="week-06/src/search_questions.py" download>search_questions.py</a>
+              <a href="week-06/src/sum_to.py" download>sum_to.py</a>
+            </div>
+          </div>
+          <div class="detail-footer"><small data-tr="Kod örnekleri ve etkileşimli alıştırmalar">Code examples and interactive exercises</small><a class="open-lecture" href="week-06/index.html"><span data-tr="Hafta 06 dersini aç">Open Week 06 lecture</span><span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
     </div>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="Hafta 06 · Özyineleme ve arama">Week 06 · Recursion and search</title>
+<link rel="stylesheet" href="../week-04/styles.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a data-tr="Derse geç" class="skip" href="#main">Skip to lesson</a>
+<aside class="sidebar">
+<div class="brand"><span class="brand-mark" aria-hidden="true">a↗</span><span data-tr="ALGORİTMA VE PROGRAMLAMA 101">ALGORITHM &amp; PROGRAMMING 101</span></div>
+<p data-tr="Hafta 06 / Özyineleme ve arama" class="week-tag">Week 06 / Recursion and search</p>
+<nav class="nav" aria-label="Lesson sections" data-tr-label="Ders bölümleri">
+<a href="#recursion"><span class="nav-num">01</span><span data-tr="Özyineleme">Recursion</span></a>
+<a href="#search"><span class="nav-num">02</span><span data-tr="Arama problemi">The search problem</span></a>
+<a href="#linear"><span class="nav-num">03</span><span data-tr="Doğrusal arama">Linear search</span></a>
+<a href="#complexity"><span class="nav-num">04</span><span data-tr="Verimlilik ve Big O">Efficiency and Big O</span></a>
+<a href="#binary"><span class="nav-num">05</span><span data-tr="İkili arama">Binary search</span></a>
+</nav>
+<a data-tr="← Hafta 5 notları" class="week-link" href="../week-05/index.html">← Week 5 notes</a>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div class="breadcrumb"><a data-tr="Tüm haftalar" href="../index.html#week-06">All weeks</a> / <span data-tr="Hafta 06">Week 06</span></div>
+<div class="language-switch" role="group" aria-label="Language / Dil">
+<button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true" disabled>EN</button>
+<button type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="false" disabled>TR</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p>Enable JavaScript for the activities and language switch.<br>Alıştırmalar ve dil seçimi için JavaScript’i etkinleştirin.</p></noscript>
+<section class="lesson active" id="recursion" aria-labelledby="recursion-title">
+<p data-tr="Hafta 06 / 01" class="eyebrow">Week 06 / 01</p>
+<h1 data-tr="Özyineleme" id="recursion-title" tabindex="-1">Recursion</h1>
+<p data-tr="Özyinelemede fonksiyon kendini daha küçük bir problem için çağırır. Aşağıda n − 1 ile yapılan çağrı özyinelemeli adım, n == 0 ise durma koşuludur.">A recursive function calls itself on a smaller problem. Here the call with n − 1 is the recursive step, and n == 0 marks the base case.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Geri sayım · 5. haftanın çözümü">Countdown · Week 5 solution</h3>
+<pre lang="en"><code>def countdown(n):
+    print(n)
+    if n == 0:
+        return
+    countdown(n - 1)
+
+
+countdown(3)</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>3
+2
+1
+0</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Faktöriyel · 0! neden 1 döndürür?">Factorial · Why does 0! return 1?</h3>
+<pre lang="en"><code id="factorial-code">def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+
+print(factorial(4))
+print(factorial(0))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>24
+1</samp></pre>
+<p data-tr="4! = 4 × 3 × 2 × 1. Son çağrı 1 döndürür ve çarpım değişmez. 0 döndürseydi sonuç ne olurdu?">4! = 4 × 3 × 2 × 1. Returning 1 at the base case preserves the product. What would happen if we returned 0?</p></details>
+</article>
+</div>
+<div class="activity" id="stack-lab" hidden>
+<div class="activity-head"><h3 data-tr="Çağrı yığını ve dönüş değerleri">Call stack and return values</h3><span class="activity-tag" data-tr="Etkileşimli">Interactive</span></div>
+<div class="activity-body">
+<div class="fields">
+<label class="field"><span data-tr="Fonksiyon">Function</span>
+<select name="fn" lang="en"><option>factorial</option><option>sum_to</option><option>list_sum</option></select>
+</label>
+<label class="field">n (0–8)<input type="number" name="n" value="4" min="0" max="8" required></label>
+<label class="field" hidden><span data-tr="Liste">List</span><input type="text" name="values" value="4, 7, 2" spellcheck="false"></label>
+</div>
+<div class="trace"></div>
+</div>
+</div>
+<p class="section-label" data-tr="Özyinelemeli toplama">Recursive sums</p>
+<p data-tr="İlk örnekte n azalır. İkincisinde i bir sonraki elemana geçer. Boş listenin toplamı kaçtır?">The first example decreases n. The second advances i to the next item. What is the sum of an empty list?</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="1’den n’e kadar toplam">Sum from 1 to n</h3>
+<pre lang="en"><code id="sum_to-code">def sum_to(n):
+    if n == 0:
+        return 0
+    return n + sum_to(n - 1)
+
+
+print(sum_to(4))
+print(sum_to(0))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>10
+0</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="i indeksinden itibaren toplam">Sum from index i onward</h3>
+<pre lang="en"><code id="list_sum-code">def list_sum(values, i):
+    if i == len(values):
+        return 0
+    return values[i] + list_sum(values, i + 1)
+
+
+print(list_sum([4, 7, 2], 0))
+print(list_sum([4, 7, 2], 1))
+print(list_sum([], 0))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>13
+9
+0</samp></pre></details>
+</article>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Listedeki eşleşmeleri sayma">Count matches in a list</h3>
+<pre lang="en"><code>def count_occurrences(values, target, i):
+    if i == len(values):
+        return 0
+    rest = count_occurrences(values, target, i + 1)
+    if values[i] == target:
+        return 1 + rest
+    return rest
+
+
+print(count_occurrences([7, 4, 7, 2], 7, 0))
+print(count_occurrences([7, 4, 7, 2], 5, 0))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>2
+0</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Her çağrıda hangi değer değişir?">Which value changes on each call?</h3>
+<pre lang="en"><code>values = [7, 4, 7, 2]
+target = 7
+for i in range(len(values) + 1):
+    print(i, values[i:], values[i:].count(target))</code></pre>
+<details><summary><span data-tr="Kalan listeyi ve eşleşme sayısını göster">Show each suffix and match count</span></summary>
+<pre lang="en"><samp>0 [7, 4, 7, 2] 2
+1 [4, 7, 2] 1
+2 [7, 2] 1
+3 [2] 0
+4 [] 0</samp></pre></details>
+</article>
+</div>
+<details><summary data-tr="Durma koşuluna hiç ulaşılmazsa ne olur?">What if the base case is never reached?</summary>
+<pre lang="en"><code># Trace only. Do not run this call.
+# countdown(-1) → countdown(-2) → countdown(-3) → ...</code></pre>
+<p data-tr="Bu örneklerde n sıfır veya pozitif bir tam sayı olmalı. Geri sayım negatif başlarsa n sıfırdan uzaklaşır. Python çağrı derinliği sınırında RecursionError verir.">Use a nonnegative integer for n. A negative countdown moves away from zero. Python raises RecursionError at the recursion depth limit.</p>
+</details>
+<div class="sample-links">
+<a href="src/countdown.py" download>countdown.py ↓</a>
+<a href="src/factorial.py" download>factorial.py ↓</a>
+<a href="src/sum_to.py" download>sum_to.py ↓</a>
+<a href="src/list_sum.py" download>list_sum.py ↓</a>
+<a href="src/count_occurrences.py" download>count_occurrences.py ↓</a>
+</div>
+</section>
+<section class="lesson" id="search" aria-labelledby="search-title">
+<p data-tr="Hafta 06 / 02" class="eyebrow">Week 06 / 02</p>
+<h2 data-tr="Arama problemi" id="search-title" tabindex="-1">The search problem</h2>
+<p data-tr="3 listede var mı? Kaç kez geçiyor? İlk ve son eşleşmenin indeksleri ne?">Is 3 in the list? How often does it appear? What are the first and last matching indices?</p>
+<div class="activity" id="matches" hidden>
+<div class="activity-head"><h3 data-tr="Tüm eşleşmeleri bulma">Find every match</h3><span class="activity-tag" data-tr="Etkileşimli">Interactive</span></div>
+<div class="activity-body">
+<div class="fields">
+<label class="field"><span data-tr="Liste">List</span><input name="values" type="text" value="8, 3, 5, 3, 9" spellcheck="false"></label>
+<label class="field"><span data-tr="Aranan değer">Target</span><input name="target" type="number" min="-999" max="999" value="3" required></label>
+</div>
+<p class="trace-status error" role="status"></p>
+<div class="results">
+<div class="cells"></div>
+<div class="answers" aria-live="polite">
+<div><span data-tr="Listede mi?">Present?</span><code lang="en"></code></div>
+<div><span data-tr="Kaç kez?">Count</span><code></code></div>
+<div><span data-tr="İlk indeks">First index</span><code></code></div>
+<div><span data-tr="Son indeks">Last index</span><code></code></div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Üyelik ve tekrar sayısı">Membership and count</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+target = 3
+print(target in values)
+print(values.count(target))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>True
+2</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="İlk eşleşmenin indeksi">First matching index</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+target = 3
+if target in values:
+    print(values.index(target))
+else:
+    print(-1)</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>1</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Son eşleşmenin indeksini saklama">Keep the most recent match</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+target = 3
+last = -1
+for i in range(len(values)):
+    if values[i] == target:
+        last = i
+print(last)</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>3</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Aranan değer listede yoksa">When the target is missing</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+target = 6
+print(target in values)
+print(values.count(target))
+# values.index(target) raises ValueError
+print(values[-1])</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>False
+0
+9</samp></pre></details>
+</article>
+</div>
+<p data-tr="Örneklerimizde −1, eşleşme bulunamadığını gösterir. Python’da values[-1] son elemanı verir. İndeksi kullanmadan önce sonucu kontrol edin.">We use −1 for a missing match. In Python, values[-1] reads the last item. Check the result before indexing.</p>
+<div class="sample-links">
+<a href="src/search_questions.py" download>search_questions.py ↓</a>
+</div>
+</section>
+
+<section class="lesson" id="linear" aria-labelledby="linear-title">
+<p data-tr="Hafta 06 / 03" class="eyebrow">Week 06 / 03</p>
+<h2 data-tr="Doğrusal arama" id="linear-title" tabindex="-1">Linear search</h2>
+<p data-tr="Listeyi soldan sağa tara. Eşleşmede hemen dön. Tüm listeyi tarayıp eşleşme bulamazsan −1 döndür.">Scan from left to right. Return at the first match. Return −1 only after the entire list has been checked.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Sözde kod">Pseudocode</h3>
+<pre lang="en"><code>FOR each index i from left to right
+    IF values[i] equals target
+        RETURN i
+RETURN -1</code></pre>
+</article>
+<article class="code-example">
+<h3 data-tr="Python · İlk eşleşme">Python · First match</h3>
+<pre lang="en"><code id="linear-code">def linear_search(values, target):
+    for i in range(len(values)):
+        if values[i] == target:
+            return i
+    return -1</code></pre>
+</article>
+</div>
+<div class="activity" id="linear-lab" hidden>
+<div class="activity-head"><h3 data-tr="Döngü hangi indekslere uğrar?">Which indices does the loop visit?</h3><span class="activity-tag" data-tr="Etkileşimli">Interactive</span></div>
+<div class="activity-body">
+<div class="fields">
+<label class="field"><span data-tr="Liste">List</span><input name="values" type="text" value="8, 3, 5, 3, 9" spellcheck="false"></label>
+<label class="field"><span data-tr="Aranan değer">Target</span><input name="target" type="number" min="-999" max="999" value="3" required></label>
+</div>
+<div class="trace"></div>
+</div>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Dönen indeksleri tahmin et">Predict the returned indices</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+print(linear_search(values, 3))
+print(linear_search(values, 9))
+print(linear_search(values, 6))
+print(linear_search([], 3))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>1
+4
+-1
+-1</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="Sonucu kontrol ederek kullanma">Use the result safely</h3>
+<pre lang="en"><code>values = [8, 3, 5, 3, 9]
+i = linear_search(values, 6)
+if i != -1:
+    print(values[i])
+else:
+    print("Not found")</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>Not found</samp></pre></details>
+</article>
+</div>
+<div class="sample-links">
+<a href="src/linear_search.py" download>linear_search.py ↓</a>
+</div>
+</section>
+<section class="lesson" id="complexity" aria-labelledby="complexity-title">
+<p data-tr="Hafta 06 / 04" class="eyebrow">Week 06 / 04</p>
+<h2 data-tr="Verimlilik ve Big O" id="complexity-title" tabindex="-1">Efficiency and Big O</h2>
+<p data-tr="Doğrusal aramada kaç elemanı kontrol ediyoruz? n elemanlı bir liste için hedefin konumunu değiştirelim.">How many items does linear search inspect? Move the target within a list of n items.</p>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Her eşitlik kontrolünü sayma">Count each equality check</h3>
+<pre lang="en"><code>def checks(values, target):
+    total = 0
+    for value in values:
+        total += 1
+        if value == target:
+            break
+    return total</code></pre>
+</article>
+<article class="code-example">
+<h3 data-tr="En iyi, en kötü ve ortalama durum">Best, worst and average</h3>
+<pre lang="en"><code>values = [4, 7, 2, 8, 5]
+print(checks(values, 4))
+print(checks(values, 0))
+counts = [checks(values, x) for x in values]
+print(counts)
+print(sum(counts) / len(counts))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>1
+5
+[1, 2, 3, 4, 5]
+3.0</samp></pre></details>
+</article>
+</div>
+<p data-tr="Hedef ilk sıradaysa tek kontrol yeterlidir, O(1). Hedef yoksa n elemanın tamamını kontrol ederiz, O(n). Hedef listede bir kez geçiyorsa ve her konum eşit olasılıklıysa ortalama kontrol sayısı (n + 1) / 2 olur.">A match at the first position takes one check, O(1). A missing target takes n checks, O(n). If the target occurs once and every position is equally likely, the average is (n + 1) / 2.</p>
+<div class="activity" id="growth" hidden>
+<div class="activity-head"><h3 data-tr="İşlem sayısı nasıl artar?">How does the operation count grow?</h3><span class="activity-tag" data-tr="Etkileşimli">Interactive</span></div>
+<div class="activity-body">
+<div class="fields">
+<label class="field size-control"><span>n = <output for="size" id="size-value">8</output></span>
+<input type="range" min="1" max="32" value="8" id="size"></label>
+<label class="check-field"><input type="checkbox" id="include-pairs"><span data-tr="Grafiğe n² ekle">Include n² in the chart</span></label>
+</div>
+<div class="plot-layout">
+<div>
+<small class="muted" data-tr="İşlem sayısı">Operations</small>
+<svg id="plot" viewBox="0 0 480 238" aria-hidden="true"></svg>
+</div>
+<div class="counts" aria-live="polite">
+<div><code>O(1)</code><span data-tr="İndeksle erişim">Index access</span><output></output></div>
+<div><code>O(log n)</code><span data-tr="Yarıya bölme">Halvings</span><output></output></div>
+<div><code>O(n)</code><span data-tr="Eleman ziyareti">Visits</span><output></output></div>
+<div><code>O(n²)</code><span data-tr="Sıralı ikili">Ordered pairs</span><output></output></div>
+</div>
+</div>
+<p class="help" data-tr="Big O, girdi büyüdükçe işlem sayısının nasıl arttığını bir üst sınırla ifade eder. Sayılar aşağıdaki kodlarda seçtiğimiz işlemlerin tam sayısını gösterir.">Big O gives an upper bound on how work grows with the input. The numbers count the selected operations in the code below.</p>
+</div>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="O(1) · Listeye bir kez erişim">O(1) · One list access</h3>
+<pre lang="en"><code>def first(values):
+    return values[0]
+
+print(first([5, 8, 2]))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>5</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="O(log n) · Tam sayıyı ikiye bölme">O(log n) · Integer halvings</h3>
+<pre lang="en"><code>def count_halvings(n):
+    steps = 0
+    while n &gt; 1:
+        n = n // 2
+        steps += 1
+    return steps
+
+print(count_halvings(8))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>3</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="O(n) · Tek döngü">O(n) · One loop</h3>
+<pre lang="en"><code>def count_visits(n):
+    visits = 0
+    for i in range(n):
+        visits += 1
+    return visits
+
+print(count_visits(8))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>8</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="O(n²) · Tüm sıralı ikililer">O(n²) · All ordered pairs</h3>
+<pre lang="en"><code>def count_pairs(n):
+    pairs = 0
+    for i in range(n):
+        for j in range(n):
+            pairs += 1
+    return pairs
+
+print(count_pairs(8))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>64</samp></pre></details>
+</article>
+</div>
+<div class="sample-links">
+<a href="src/operation_counts.py" download>operation_counts.py ↓</a>
+</div>
+</section>
+
+<section class="lesson" id="binary" aria-labelledby="binary-title">
+<p data-tr="Hafta 06 / 05" class="eyebrow">Week 06 / 05</p>
+<h2 data-tr="İkili arama" id="binary-title" tabindex="-1">Binary search</h2>
+<p data-tr="Liste küçükten büyüğe sıralı olmalı. Ortadaki değer hedeften küçükse sadece sağında, büyükse sadece solunda aramaya devam ederiz.">Start with a list in ascending order. If the middle value is too small, keep only the items to its right. If it is too large, keep only the items to its left.</p>
+<div class="activity" id="binary-lab" hidden>
+<div class="activity-head"><h3 data-tr="Kalan aralığı izle">Trace the remaining interval</h3><span class="activity-tag" data-tr="Etkileşimli">Interactive</span></div>
+<div class="activity-body">
+<div class="fields">
+<label class="field"><span data-tr="Küçükten büyüğe sıralı liste">List in ascending order</span><input name="values" type="text" value="2, 4, 7, 11, 15, 19, 23" spellcheck="false"></label>
+<label class="field"><span data-tr="Aranan değer">Target</span><input name="target" type="number" min="-999" max="999" value="15" required></label>
+</div>
+<div class="trace"></div>
+</div>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Python · İki uç da aralığa dahil">Python · Inclusive bounds</h3>
+<pre lang="en"><code id="binary-code">def binary_search(values, target):
+    left = 0
+    right = len(values) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if values[mid] == target:
+            return mid
+        if values[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1</code></pre>
+</article>
+<div>
+<article class="code-example">
+<h3 data-tr="Eşleşme, olmayan değer ve tekrarlar">Match, missing target and duplicates</h3>
+<pre lang="en"><code># The input must be sorted in ascending order.
+values = [2, 4, 7, 11, 15, 19, 23]
+print(binary_search(values, 15))
+print(binary_search(values, 6))
+print(binary_search([2, 4, 4, 4, 8], 4))
+print(binary_search([], 4))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>4
+-1
+2
+-1</samp></pre></details>
+</article>
+<p data-tr="Aynı değer birden fazla kez geçiyorsa bu fonksiyon eşleşen herhangi bir indeksi döndürebilir. Üçüncü çağrı neden 2 döndürüyor?">With duplicates this function may return any matching index. Why does the third call return 2?</p>
+</div>
+</div>
+<div class="grid-2 examples">
+<article class="code-example">
+<h3 data-tr="Tek eleman kalınca neden &lt;= kullanılır?">One item left · Why use &lt;=?</h3>
+<pre lang="en"><code>values = [7]
+print(binary_search(values, 7))
+print(binary_search(values, 8))</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>0
+-1</samp></pre></details>
+</article>
+<article class="code-example">
+<h3 data-tr="32 elemanda kaç tur gerekir?">How many rounds for 32 items?</h3>
+<pre lang="en"><code>values = list(range(32))
+left, right = 0, len(values) - 1
+while left &lt;= right:
+    mid = (left + right) // 2
+    print(left, mid, right)
+    # Search for 32, above every item.
+    left = mid + 1</code></pre>
+<details><summary><span data-tr="Çıktıyı göster">Show output</span></summary>
+<pre lang="en"><samp>0 15 31
+16 23 31
+24 27 31
+28 29 31
+30 30 31
+31 31 31</samp></pre></details>
+</article>
+</div>
+<p data-tr="Her başarısız adımda kalan eleman sayısı en az yarı yarıya azalır. Son tek elemanı kontrol etmek de bir tur alır. En kötü durumda tur sayısı O(log n) olur.">Each unsuccessful round removes at least half the remaining items. Checking the last item takes a round too. The worst-case number of rounds is O(log n).</p>
+<div class="sample-links">
+<a href="src/binary_search.py" download>binary_search.py ↓</a>
+</div>
+</section>
+<template id="trace-template">
+<div class="controls">
+<button type="button" class="back" data-tr="Geri">Back</button>
+<button type="button" class="step primary" data-tr="Adım">Step</button>
+<button type="button" class="play">Run</button>
+<button type="button" class="finish" data-tr="Sona git">Finish</button>
+<button type="button" class="reset" data-tr="Başa dön">Reset</button>
+<small class="progress"></small>
+</div>
+<p class="trace-status" role="status"></p>
+<div class="trace-layout">
+<ol class="code-lines" lang="en"></ol>
+<div class="trace-state" aria-live="polite">
+<h3 class="state-title"></h3>
+<div class="cells"></div>
+<div class="state" lang="en"></div>
+<div class="output"><small data-tr="Çıktı">Output</small><code lang="en"></code></div>
+</div>
+</div>
+</template>
+<footer class="lesson-footer" hidden>
+<button data-tr="← Önceki" type="button" id="previous">← Previous</button>
+<small id="position"></small>
+<button data-tr="Sonraki bölüm →" type="button" id="next" class="primary">Next section →</button>
+</footer>
+</main></div>
+</body>
+</html>
